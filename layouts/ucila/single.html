@@ -1,0 +1,42 @@
+{{ define "main" }}
+<p><a class="back" href="{{ site.Home.RelPermalink }}">&larr; {{ i18n "all" }}</a></p>
+
+<article class="aid">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.opis }}<p class="lead">{{ . }}</p>{{ end }}
+
+  {{ with .Params.naslovna }}{{ with $.Resources.Get . }}
+    {{ $c := . }}{{ if gt .Width 1400 }}{{ $c = .Resize "1400x" }}{{ end }}
+    <img class="cover" src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="{{ $.Title }}">
+  {{ end }}{{ end }}
+
+  {{ if or .Params.aplikacija .Params.zvezek }}
+  <p class="buttons">
+    {{ with .Params.aplikacija }}<a class="btn" href="{{ . }}">{{ i18n "openApp" }}</a>{{ end }}
+    {{ with .Params.zvezek }}<a class="btn line" href="{{ . }}">{{ i18n "openWorkbook" }}</a>{{ end }}
+  </p>
+  {{ end }}
+
+  <dl class="meta">
+    {{ with .Params.predmet }}<dt>{{ i18n "subject" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.letnik }}<dt>{{ i18n "grade" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.sola }}<dt>{{ i18n "school" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.avtorji }}<dt>{{ i18n "authors" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{ with .Params.cas_izdelave }}<dt>{{ i18n "time" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.tezavnost }}<dt>{{ i18n "difficulty" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.materiali }}<dt>{{ i18n "materials" }}</dt><dd>{{ delimit . ", " }}{{ if $.Params.reciklirano }} <span class="tag">{{ i18n "recycled" }}</span>{{ end }}</dd>{{ end }}
+    {{ with .Params.orodja }}<dt>{{ i18n "tools" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+  </dl>
+
+  <div class="body">{{ .Content }}</div>
+
+  {{ with .Resources.Match "datoteke/*" }}
+  <h2>{{ i18n "files" }}</h2>
+  <ul class="files">
+    {{ range . }}<li><a href="{{ .RelPermalink }}" download>{{ path.Base .Name }}</a></li>{{ end }}
+  </ul>
+  {{ end }}
+
+  <p class="small muted">{{ i18n "license" }}: {{ .Params.licenca | default "CC BY-SA 4.0" }}</p>
+</article>
+{{ end }}

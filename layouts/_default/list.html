@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<ul class="grid">
+  {{ range sort .RegularPages "Title" }}{{ partial "card.html" . }}{{ end }}
+</ul>
+{{ end }}

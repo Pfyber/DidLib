@@ -1,0 +1,19 @@
+{{ $text := lower (printf "%s %s %s %s %s %s" .Title (.Params.predmet | default "") (.Params.letnik | default "") (.Params.sola | default "") (delimit (.Params.materiali | default slice) " ") (delimit (.Params.orodja | default slice) " ")) }}
+<li data-text="{{ $text }}" data-subject="{{ .Params.predmet | default "" }}">
+  <a class="card" href="{{ .RelPermalink }}">
+    {{ $img := "" }}
+    {{ with .Params.naslovna }}{{ $img = $.Resources.Get . }}{{ end }}
+    {{ if $img }}
+      {{ $t := $img.Fill "640x420 Center" }}
+      <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+    {{ else }}
+      <div class="noimg"></div>
+    {{ end }}
+    <div class="card-body">
+      <h2>{{ .Title }}</h2>
+      <p class="muted">{{ with .Params.predmet }}{{ . }}{{ end }}{{ with .Params.letnik }} · {{ . }}{{ end }}</p>
+      {{ with .Params.opis }}<p>{{ . }}</p>{{ end }}
+      <p class="small muted">{{ with .Params.sola }}{{ . }}{{ end }}{{ if .Params.reciklirano }} · {{ i18n "recycled" }}{{ end }}</p>
+    </div>
+  </a>
+</li>

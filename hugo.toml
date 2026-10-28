@@ -1,0 +1,27 @@
+baseURL = "https://example.org/"
+defaultContentLanguage = "sl"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[languages.sl]
+  languageName = "SL"
+  languageCode = "sl"
+  weight = 1
+  title = "Knjižnica učil MAKE&LEARN"
+
+[languages.sr]
+  languageName = "SR"
+  languageCode = "sr-Latn"
+  weight = 2
+  title = "Biblioteka nastavnih sredstava MAKE&LEARN"
+
+[languages.en]
+  languageName = "EN"
+  languageCode = "en"
+  weight = 3
+  title = "MAKE&LEARN Teaching Aids Library"
+
+[imaging]
+  quality = 82
+  resampleFilter = "Lanczos"

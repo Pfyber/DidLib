@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{ with .Params.opis }}<meta name="description" content="{{ . }}">{{ end }}
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
+  {{ end }}
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav>
+        <a href="{{ site.Home.RelPermalink }}">{{ i18n "aids" }}</a>
+        {{ with site.GetPage "/o-projektu" }}<a href="{{ .RelPermalink }}">{{ i18n "about" }}</a>{{ end }}
+        <span class="langs">
+          {{ $page := . }}
+          {{ range site.Languages }}
+            {{ $lang := .Lang }}
+            {{ $target := "" }}
+            {{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+            {{ if not $target }}{{ $target = (index (where site.Sites "Language.Lang" $lang) 0).Home.RelPermalink }}{{ end }}
+            {{ if eq $lang site.Language.Lang }}<strong>{{ .LanguageName }}</strong>{{ else }}<a href="{{ $target }}">{{ .LanguageName }}</a>{{ end }}
+          {{ end }}
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      {{ if fileExists "static/img/eu.png" }}<img class="eu" src="{{ "img/eu.png" | relURL }}" alt="{{ i18n "cofunded" }}">{{ end }}
+      <p>Erasmus+ KA210-VET MAKE&amp;LEARN · ŠC Kranj · ETŠ Mija Stanimirović, Niš<br>{{ i18n "cofunded" }}</p>
+      <p class="small">CC BY-SA 4.0</p>
+    </div>
+  </footer>
+</body>
+</html>

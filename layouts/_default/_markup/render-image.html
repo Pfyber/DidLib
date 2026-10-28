@@ -1,0 +1,10 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $r := "" -}}
+{{- if not $u.IsAbs -}}{{- $r = .Page.Resources.Get $u.Path -}}{{- end -}}
+{{- if $r -}}
+  {{- $i := $r -}}
+  {{- if and (eq $r.ResourceType "image") (gt $r.Width 1200) -}}{{- $i = $r.Resize "1200x" -}}{{- end -}}
+<img src="{{ $i.RelPermalink }}" alt="{{ .Text }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy">
+{{- end -}}

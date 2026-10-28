@@ -1,0 +1,54 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ site.Title }}</h1>
+  {{ .Content }}
+</section>
+
+{{ $aids := where site.RegularPages "Section" "ucila" }}
+{{ $aids = sort $aids "Title" }}
+
+{{ if $aids }}
+  {{ $subjects := slice }}
+  {{ range $aids }}{{ with .Params.predmet }}{{ $subjects = $subjects | append . }}{{ end }}{{ end }}
+  {{ $subjects = $subjects | uniq | sort }}
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="{{ i18n "search" }}" aria-label="{{ i18n "search" }}">
+    {{ if gt (len $subjects) 1 }}
+    <div class="chips" role="group">
+      <button type="button" class="chip on" data-subject="">{{ i18n "allSubjects" }}</button>
+      {{ range $subjects }}<button type="button" class="chip" data-subject="{{ . }}">{{ . }}</button>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+
+  <ul class="grid" id="grid">
+    {{ range $aids }}{{ partial "card.html" . }}{{ end }}
+  </ul>
+  <p id="none" class="muted" hidden>{{ i18n "noResults" }}</p>
+
+  <script>
+  (function () {
+    var q = document.getElementById('q'), cards = document.querySelectorAll('#grid > li'),
+        none = document.getElementById('none'), chips = document.querySelectorAll('.chip'), subject = '';
+    function apply() {
+      var t = q.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (!t || c.dataset.text.indexOf(t) > -1) && (!subject || c.dataset.subject === subject);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      none.hidden = shown > 0;
+    }
+    q.addEventListener('input', apply);
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chips.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); subject = b.dataset.subject; apply();
+      });
+    });
+  })();
+  </script>
+{{ else }}
+  <p class="muted">{{ i18n "empty" }}</p>
+{{ end }}
+{{ end }}
