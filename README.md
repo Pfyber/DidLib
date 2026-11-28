@@ -54,7 +54,7 @@ Vrstica o sofinanciranju Erasmus+ je v nogi vsake strani, v besedilo učila je n
 hugo server -D
 ```
 
-Odpri `http://localhost:1313`. Zastavica `-D` pokaže tudi osnutke, na primer `content/ucila/primer-ohmov-zakon/`.
+Odpri `http://localhost:1313`. Zastavica `-D` pokaže tudi osnutke (`draft: true`).
 
 ## Objava
 
